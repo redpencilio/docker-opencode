@@ -12,6 +12,18 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && ln -s /usr/bin/fdfind /usr/local/bin/fd \
     && rm -rf /var/lib/apt/lists/*
 
+# Firefox ESR + shared libraries needed to run it headless.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      firefox-esr \
+      libgtk-3-0 \
+      libdbus-glib-1-2 \
+      libxt6 \
+      libx11-xcb1 \
+      libasound2t64 \
+      libnss3 \
+      fonts-liberation \
+    && rm -rf /var/lib/apt/lists/*
+
 # Docker CLI + compose plugin — CLIENT ONLY.
 RUN install -m 0755 -d /etc/apt/keyrings \
     && curl -fsSL https://download.docker.com/linux/debian/gpg \
