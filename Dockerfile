@@ -21,6 +21,9 @@ RUN npm install -g \
       pyright \
       eslint \
       @ast-grep/cli \
+    # opencode ships a ~260MB binary per libc variant; this image is glibc,
+    # so the musl builds are dead weight.
+    && rm -rf /usr/local/lib/node_modules/@opencode/cli/node_modules/@opencode/cli-*-musl \
     && npm cache clean --force
 
 ENV NODE_PATH=/usr/local/lib/node_modules
