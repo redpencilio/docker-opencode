@@ -1,5 +1,5 @@
 FROM mikefarah/yq:4 AS yq
-FROM node:22-slim
+FROM node:26-slim
 
 ARG DEBIAN_FRONTEND=noninteractive
 
