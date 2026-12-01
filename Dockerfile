@@ -5,7 +5,7 @@ ARG DEBIAN_FRONTEND=noninteractive
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
       git curl ca-certificates openssh-client \
-      python3 python-is-python3 \
+      python3 python3-pip python-is-python3 \
       ripgrep fd-find jq tree less file unzip procps make \
       sqlite3 libxml2-utils shellcheck poppler-utils \
       raptor2-utils \
